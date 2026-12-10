@@ -1,0 +1,127 @@
+{
+  "name": "freshness-uniform",
+  "note": "400-host web, 240s; uniform revisits every page every 60s",
+  "nodes": 1,
+  "args": [
+    "--policy",
+    "value",
+    "--recrawl",
+    "uniform",
+    "--duration-s",
+    "240",
+    "--uniform-interval-s",
+    "60",
+    "--seed-count",
+    "40"
+  ],
+  "render": false,
+  "wall_s": 250.20545721054077,
+  "truth": {
+    "coverage": {
+      "good_page_coverage_pct": 89.92860785313616,
+      "good_pages_fetched": 21162,
+      "good_pages_universe": 23532,
+      "quality_weighted_coverage_pct": 89.8145563944545,
+      "spa_pages_fetched": 268
+    },
+    "elapsed_s": 250.212640289,
+    "freshness": {
+      "by_kind": {
+        "news": 22.161626177491325,
+        "quality": 65.11246485473289,
+        "spa": 56.25
+      },
+      "changing_pages_fetched": 6317,
+      "fresh_now": 3244,
+      "freshness_pct": 51.35349058097198
+    },
+    "politeness": {
+      "concurrent_requests_same_host": 0,
+      "rate_limit_hit_pct": 1.6741163469626745,
+      "rate_limit_hits": 1015,
+      "robots_disallowed_fetches": 0
+    },
+    "requests_by_kind": {
+      "challenge": 42,
+      "mirror": 13582,
+      "news": 7384,
+      "quality": 33707,
+      "spa": 301,
+      "spam": 805,
+      "thin": 3516,
+      "trap": 1292
+    },
+    "requests_total": 60629,
+    "status": {
+      "2xx": 36239,
+      "304": 23238,
+      "429": 1015,
+      "4xx": 109,
+      "5xx": 28
+    },
+    "unique_urls_by_kind": {
+      "challenge": 0,
+      "mirror": 7257,
+      "news": 2068,
+      "quality": 17239,
+      "spa": 272,
+      "spam": 741,
+      "thin": 2071,
+      "trap": 395
+    },
+    "waste": {
+      "requests_to_spam_trap_mirror_challenge": 15721,
+      "waste_pct": 25.929835557241585
+    }
+  },
+  "reports": [
+    {
+      "elapsed_s": 240.195242592,
+      "frontier": {
+        "hosts": 400,
+        "in_flight": 0,
+        "pending": 42529,
+        "recrawl_timers": 10041,
+        "stats": {
+          "dropped_cap": 0,
+          "dropped_seen": 240393,
+          "queued": 62111,
+          "recrawls_fired": 42543,
+          "recrawls_scheduled": 52584,
+          "robots_blocked": 2911
+        }
+      },
+      "mean_parse_us": 180.6462390119061,
+      "metrics": {
+        "bytes": 213254747,
+        "challenges": 28,
+        "enqueued_local": 62111,
+        "forwarded_out": 0,
+        "links_found": 302464,
+        "near_dups": 5636,
+        "net_errors": 0,
+        "noindex": 0,
+        "page_fetches": 60229,
+        "parse_us": 6493871,
+        "received_in": 0,
+        "recrawl_changed": 5905,
+        "recrawls": 29143,
+        "render_failed": 0,
+        "render_ok": 0,
+        "render_requests": 0,
+        "render_skipped": 0,
+        "robots_fetches": 400,
+        "s2xx": 35948,
+        "s304": 23238,
+        "s3xx": 0,
+        "s429": 1015,
+        "s4xx": 0,
+        "s5xx": 0,
+        "stored": 30312
+      },
+      "node": 0,
+      "pages_per_s": 250.75017868820188
+    }
+  ],
+  "render_stats": null
+}
