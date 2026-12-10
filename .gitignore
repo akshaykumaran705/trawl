@@ -1,0 +1,7 @@
+/target
+node_modules/
+render-worker/dist/
+/data/
+bench/logs/
+bench/results/.node*.json
+*.jsonl.zst

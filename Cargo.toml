@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["crates/trawl-core", "crates/trawl-node", "crates/websim"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+debug = 1
