@@ -1,0 +1,20 @@
+{
+  "name": "trawl-render-worker",
+  "version": "0.1.0",
+  "description": "Headless Chromium render pool for Trawl, driven through Playwright and raw CDP",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/server.js",
+    "test": "tsc -p . && node --test dist/renderer.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}
