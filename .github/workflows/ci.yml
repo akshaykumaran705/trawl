@@ -17,6 +17,7 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --release --all-targets -- -D warnings
       - run: cargo test --release
+      - run: cargo build --release --bins
       - name: End-to-end smoke test (websim + crawl node)
         run: ./scripts/smoke.sh
       - name: Microbenchmarks
