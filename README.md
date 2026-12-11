@@ -70,18 +70,6 @@ flowchart LR
 | [`render-worker`](render-worker/src) | TypeScript | Chromium pool. Renders from the crawler's bytes (never re-fetches), blocks heavy resources with `Network.setBlockedURLs`, waits for network *and* DOM quiet, snapshots with `DOM.getOuterHTML`, recycles contexts. |
 | [`crates/websim`](crates/websim/src) | Rust | One server impersonating thousands of hosts: quality sites, news (changes every 20 to 90 s), link farms, infinite calendars, SPAs, bot walls, mirrors, rate limits, robots rules. Reports ground truth at `/__truth`. |
 
-## How it maps to the role
-
-| Exa is looking for | Where it is in Trawl |
-|---|---|
-| Distributed crawler for 100M+ pages/day | Shared-nothing shards via rendezvous hashing, batched cross-shard URL routing, 3-node run with 0 politeness overlaps, measured per-node throughput and a written capacity model. |
-| Politeness and rate limiting across thousands of domains | Mercator-style frontier where one-request-per-host is structural; AIMD with a learned ceiling, `Retry-After`, `Crawl-delay`, latency floor; RFC 9309 robots semantics (5xx means disallow). |
-| Dynamic content, JS rendering, anti-bot | Render classifier + decoupled render queue + Playwright/CDP pool; challenge-page detection with exponential host backoff (detect and back off, never evade). |
-| Intelligent scheduling for coverage efficiency | Expected-value scoring for discovery and revisits in one priority space; crawl rate = min(capacity, demand); Cho and Garcia-Molina change estimator and optimal-freshness revisit intervals. |
-| High-performance language, optimise to an exceptional degree | Rust core with microbenchmarks; cache-line-blocked Bloom filter (1.3 bytes/URL); SimHash cut from 52.6 to 31.5 µs/page; ~1M frontier ops/s. |
-| TypeScript, Playwright, CDP | `render-worker/` uses Playwright for lifecycle and raw CDP sessions for blocking, request accounting, DOM snapshots and heap metrics. |
-| Caring about high-quality knowledge | The whole scheduler optimises quality-weighted coverage and freshness, measured against ground truth rather than page counts. |
-
 ## Quick start
 
 ```bash
